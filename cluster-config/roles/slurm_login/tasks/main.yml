@@ -110,7 +110,7 @@
     state: directory
     owner: root
     group: root
-    mode: "0755"
+    mode: "1777"
 
 - name: Deploy mount-nas wrapper script
   ansible.builtin.copy:
