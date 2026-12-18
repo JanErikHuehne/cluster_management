@@ -1,4 +1,4 @@
-slurm_cpus: 48
+slurm_cpus: 96
 slurm_sockets: 2
 slurm_cores: 24
 slurm_threads: 1

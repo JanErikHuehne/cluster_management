@@ -16,6 +16,8 @@ all:
           ansible_host: 172.25.3.234
         tuwzc1n-cochlea:
           ansible_host: 172.25.3.239
+        tuwzc1n-hypothalamus:
+          ansible_host: 172.25.3.240
         tuwzc1n-retina:
           ansible_host: 172.25.3.244
     slurm_compute:
@@ -26,6 +28,7 @@ all:
         tuwzc1n-cortex:
         tuwzc1n-pfc:
         tuwzc1n-cochlea:
+        tuwzc1n-hypothalamus:
     slurm_controller:
       hosts:
         tuwzc1n-habenula:
@@ -38,9 +41,11 @@ all:
         tuwzc1n-insula:
         tuwzc1n-cortex:
         tuwzc1n-pfc:
+        
     slurm_gpu:
       hosts:
         tuwzc1n-thalamus:
+        tuwzc1n-hypothalamus:
     beegfs_client:
       hosts:
         tuwzc1n-cochlea:
@@ -51,6 +56,7 @@ all:
         tuwzc1n-cortex:
         tuwzc1n-pfc:
         tuzc1n-retina:
+        tuwzc1n-hypothalamus:
       
   vars:
     ansible_user: janhuehne
