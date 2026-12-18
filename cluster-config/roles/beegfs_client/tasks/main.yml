@@ -56,11 +56,29 @@
     backrefs: true
   notify: Restart beegfs-client
 
+- name: beegfs-client systemd drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/beegfs-client.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: beegfs-client startup delay
+  ansible.builtin.template:
+    src: beegfs-client-override.conf.j2
+    dest: /etc/systemd/system/beegfs-client.service.d/override.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload systemd
+
 - name: beegfs-client enabled and running
-  ansible.builtin.service:
+  ansible.builtin.systemd:
     name: beegfs-client
     enabled: true
     state: started
+    daemon_reload: true
 
 
 

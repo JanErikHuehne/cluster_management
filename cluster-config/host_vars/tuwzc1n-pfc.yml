@@ -16,3 +16,5 @@ sssd_allow_groups:
   - tuwzc1ngv-0srvalusr
   - tuwzc1ngv-0srvosadm
   - tuwza7ygv-0itsysadm
+
+beegfs_client_wait_port: 8003

@@ -1,0 +1,14 @@
+# {{ ansible_managed }}
+[Unit]
+Wants=network-online.target
+After=network-online.target
+{% if beegfs_client_wait_port %}
+After=beegfs-storage.service
+{% endif %}
+
+[Service]
+{% if beegfs_client_wait_port %}
+ExecStartPre=/bin/sh -c 'for i in $$(seq {{ beegfs_client_wait_secs }}); do ss -ltn | grep -q ":{{ beegfs_client_wait_port }} " && exit 0; sleep 1; done; echo "beegfs-client: port {{ beegfs_client_wait_port }} not listening after {{ beegfs_client_wait_secs }}s, starting anyway" >&2'
+{% endif %}
+ExecStartPre=/bin/sleep {{ beegfs_client_start_delay }}
+TimeoutStartSec={{ beegfs_client_start_timeout }}
