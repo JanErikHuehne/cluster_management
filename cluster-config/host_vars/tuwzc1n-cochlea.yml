@@ -15,3 +15,5 @@ sssd_allow_groups:
 sssd_sasl_authid: TUWZC1N-COCHLEA$
 
 slurm_weight: 10
+
+beegfs_client_wait_port: 8003

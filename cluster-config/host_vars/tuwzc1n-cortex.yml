@@ -15,3 +15,5 @@ slurm_real_memory: 240000
 
 slurm_core_spec_count: 8
 slurm_mem_spec_limit: 32768
+
+beegfs_client_wait_port: 8003

@@ -18,3 +18,5 @@ sssd_allow_groups:
 
   
 slurm_weight: 100
+
+beegfs_client_wait_port: 8003
